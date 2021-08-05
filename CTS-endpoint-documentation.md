@@ -6,8 +6,14 @@
 
 get list of all the rooms, their corresponding sensors, and the inferred and measured inhabitants. 
 
+|parameter|description|
+|--|--|
+|roomnr|the name of the room to search for|
+
 example:
 ```json
+GET "http://HOSTNAME/room?roomnr=A1"
+
 [
   {
     "inhabitants_inferred": 0,
@@ -27,43 +33,89 @@ example:
       }
     ],
     "__v": 0
+  }
+]
+```
+
+<hr> 
+
+### Sensors 
+
+* GET `/sensor`
+
+get list of all sensors, PSS and RSS. 
+
+
+|parameter|description|
+|--|--|
+|sensorid|the name of the sensor to search for|
+|id|the mongoDB-internal id of the sensor to search for|
+
+example:
+```json
+GET "http://HOSTNAME/sensor"
+
+[
+  {
+    "inRoom": "6102641d1e6ab65d74c2ba4b",
+    "_id": "610264091e6ab65d74c2ba45",
+    "sensorID": "B1.a",
+    "description": "RSS test",
+    "__v": 0,
+    "observation": {
+      "timestamp": "1628070398",
+      "inhabitants": [
+        {
+          "x": 0.5,
+          "y": 0.5,
+          "nearestNeighbor": null
+        },
+        {
+          "x": 0.5,
+          "y": 0.7,
+          "nearestNeighbor": null
+        }
+      ]
+    }
   },
   {
-    "inhabitants_inferred": 1,
-    "inhabitants_naive": 1,
-    "inhabitants_observed": 0,
-    "lastEvent": "1628070381",
-    "aoi": null,
-    "_id": "61012787f20aea2fc4cf03ca",
-    "roomNumber": "A2",
-    "description": "Raum mit 1 Eingang zu A1",
-    "passages": [
-      {
-        "_id": "61012752f20aea2fc4cf03b8"
-      }
-    ],
+    "toRoom": "6101276df20aea2fc4cf03be",
+    "fromRoom": null,
+    "_id": "6101274cf20aea2fc4cf03b2",
+    "sensorID": "A1.1",
     "__v": 0
   },
   {
-    "inhabitants_inferred": 0,
-    "inhabitants_naive": 0,
-    "inhabitants_observed": 0,
-    "lastEvent": "1627546355238",
-    "aoi": "610264091e6ab65d74c2ba45",
-    "_id": "6102641d1e6ab65d74c2ba4b",
-    "roomNumber": "B1",
-    "description": "",
-    "passages": [
-      {
-        "_id": "610263fc1e6ab65d74c2ba3f"
-      }
-    ],
+    "toRoom": "6101276df20aea2fc4cf03be",
+    "fromRoom": "61012787f20aea2fc4cf03ca",
+    "_id": "61012752f20aea2fc4cf03b8",
+    "sensorID": "A1.2",
+    "__v": 0
+  },
+  {
+    "toRoom": "6102641d1e6ab65d74c2ba4b",
+    "fromRoom": null,
+    "_id": "610263fc1e6ab65d74c2ba3f",
+    "sensorID": "B1.1",
     "__v": 0
   }
 ]
 ```
 
-* GET `/room?roomnr=A113`
-get a room by its name
+* POST `/sensor/pss/:sensorID`
 
-<hr>
+post data from a Passageway Sensor System
+
+|parameter|description|
+|--|--|
+|sensorID|the name of the sensor to post data for|
+
+
+* POST `/sensor/rss/:sensorID`
+
+post data from a Room Sensor System
+
+|parameter|description|
+|--|--|
+|sensorID|the name of the sensor to post data for|
+
