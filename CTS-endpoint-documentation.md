@@ -1,5 +1,6 @@
 ## CTS endpoints
 
+### Room
 
 * GET `/room`
 
