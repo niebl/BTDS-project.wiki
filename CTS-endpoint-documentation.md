@@ -1,6 +1,6 @@
 ## CTS endpoints
 
-<hr> 
+
 * GET `/room`
 
 get list of all the rooms, their corresponding sensors, and the inferred and measured inhabitants. 
