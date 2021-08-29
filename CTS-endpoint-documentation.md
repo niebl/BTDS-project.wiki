@@ -121,6 +121,11 @@ post data from a Passageway Sensor System
 |--|--|
 |sensorID|the name of the sensor to post data for|
 
+body parameters:
+|key|description|example|
+|--|--|--|
+|timestamp|Unix-timestamp in seconds|1618891740|
+|evnet|string, "in" or "out"|in|
 
 * POST `/sensor/rss/:sensorID`
 
@@ -130,3 +135,9 @@ post data from a Room Sensor System
 |--|--|
 |sensorID|the name of the sensor to post data for|
 
+body parameters
+body parameters:
+|key|description|example|
+|--|--|--|
+|timestamp|Unix-timestamp in seconds|1618891740|
+|inhabitants|JSON-formatted array, containing objects with x, y, and NearestNeighbor-values|[{"x":3.5,"y":2.5,"nearestNeighbor":3.5},{"x":0.5,"y":0.7,"nearestNeighbor":3.5}]|
