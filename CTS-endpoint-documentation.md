@@ -1,7 +1,7 @@
 ## CTS endpoints
 
 ### Room
-
+<hr>
 * GET `/room`
 
 get list of all the rooms, their corresponding sensors, and the inferred and measured inhabitants. 
@@ -101,6 +101,7 @@ GET "http://HOSTNAME/sensor"
   }
 ]
 ```
+<hr>
 * Websocket `ws://{host}:{port}/sensor/rss/:sensorID`
 
 Websocket connection with the observation feed of an rss.
@@ -113,6 +114,7 @@ Websocket connection with the observation feed of an rss.
 2. receive observational data whenever new observations have arrived
 3. send "close" to close connection
 
+<hr>
 * POST `/sensor/pss/:sensorID`
 
 post data from a Passageway Sensor System
@@ -127,6 +129,7 @@ body parameters:
 |timestamp|Unix-timestamp in seconds|1618891740|
 |evnet|string, "in" or "out"|in|
 
+<hr>
 * POST `/sensor/rss/:sensorID`
 
 post data from a Room Sensor System
