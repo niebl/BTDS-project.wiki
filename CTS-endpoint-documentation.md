@@ -135,7 +135,6 @@ post data from a Room Sensor System
 |--|--|
 |sensorID|the name of the sensor to post data for|
 
-body parameters
 body parameters:
 |key|description|example|
 |--|--|--|
