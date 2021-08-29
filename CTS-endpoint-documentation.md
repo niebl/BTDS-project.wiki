@@ -101,6 +101,17 @@ GET "http://HOSTNAME/sensor"
   }
 ]
 ```
+* Websocket `ws://{host}:{port}/sensor/rss/:sensorID`
+
+Websocket connection with the observation feed of an rss.
+
+|parameter|description|
+|--|--|
+|sensorID|the name of the sensor to create websocket connection with|
+
+1. start feed by sending "init"
+2. receive observational data whenever new observations have arrived
+3. send "close" to close connection
 
 * POST `/sensor/pss/:sensorID`
 
